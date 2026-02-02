@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+PROJECT URL : https://myprojex007.ccbp.tech/
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### Design Files
 
-## Available Scripts
+<details>
 
-In the project directory, you can run:
+<summary>Click to view</summary>
 
-### `npm start`
+- [Medium (Size >= 768px), Large (Size >= 992px) and Extra Large (Size >= 1200px) - Success](https://assets.ccbp.in/frontend/content/react-js/projects-showcase-success-lg-output.png)
+- [Medium (Size >= 768px), Large (Size >= 992px) and Extra Large (Size >= 1200px) - Failure](https://assets.ccbp.in/frontend/content/react-js/projects-showcase-failure-lg-output.png)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+</details>
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Set Up Instructions
 
-### `npm test`
+<details>
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+<summary>Click to view</summary>
 
-### `npm run build`
+- Download dependencies by running `npm install`
+- Start up the app using `npm start`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+</details>
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Completion Instructions
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+<details>
 
-### `npm run eject`
+<summary>Functionality to be added</summary>
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+<br/>
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The app must have the following functionalities
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- When the app is opened initially,
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+  - An HTTP GET request should be made to **projectsApiUrl** with query parameter as `category` and its initial value as `ALL`
+  - The **_loader_** should be displayed while fetching the data
+  - After the data is fetched successfully, display the projects list received in the API response
 
-## Learn More
+- When a category option is selected,
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+  - An HTTP GET request should be made to the **projectsApiUrl** with the query parameter as `category` and its value as the `id` of the active category option
+  - The **_loader_** should be displayed while fetching the data
+  - After the data is fetched successfully, display the projects list received in the API response
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- The `App` component is provided with `categoriesList`. It consists of a list of category objects with the following properties in each category object
 
-### Code Splitting
+  |     Key     | Data Type |
+  | :---------: | :-------: |
+  |     id      |  String   |
+  | displayText |  String   |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+</details>
 
-### Analyzing the Bundle Size
+<details>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+<summary>API Requests & Responses</summary>
 
-### Making a Progressive Web App
+<br/>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**projectsApiUrl**
 
-### Advanced Configuration
+#### API: `https://apis.ccbp.in/ps/projects`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+#### Example: `https://apis.ccbp.in/ps/projects?category=ALL`
 
-### Deployment
+#### Method: `GET`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+#### Description:
 
-### `npm run build` fails to minify
+Returns a response containing the list of all projects
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+#### Response:
+
+```json
+{
+  "projects": [
+      {
+        "id": "f680c5fb-a4d0-4f43-b356-785d920208df",
+        "name": "Music Page",
+        "image_url": "https://assets.ccbp.in/frontend/react-js/projects-showcase/music-page-img.png"
+      },
+       ...
+  ],
+  "total": 34
+}
+```
+
+</details>
+
+### Important Note
+
+<details>
+
+<summary>Click to view</summary>
+
+<br/>
+
+**The following instructions are required for the tests to pass**
+
+- Each category option in the HTML `select` element should have the value attribute as the value of key `id` and text content as the value of the key `displayText` from the `categoriesList` provided
+- Wrap the `Loader` component with an HTML container element and add the `data-testid` attribute value as **loader** to it
+- The project image in each project item should have the alt as the value of the key `name` from each project object in the projects API response
+
+</details>
+
+### Resources
+
+<details>
+
+<summary>Image URLs</summary>
+
+- https://assets.ccbp.in/frontend/react-js/projects-showcase/website-logo-img.png alt should be **website logo**
+- https://assets.ccbp.in/frontend/react-js/projects-showcase/failure-img.png alt should be **failure view**
+
+</details>
+
+<details>
+
+<summary>Colors</summary>
+
+<br/>
+
+<div style="background-color:#f1f5f9; width: 150px; padding: 10px; color: black">Hex: #f1f5f9</div>
+<div style="background-color:#cbd5e1; width: 150px; padding: 10px; color: black">Hex: #cbd5e1</div>
+<div style="background-color:#475569; width: 150px; padding: 10px; color: white">Hex: #475569</div>
+<div style="background-color:#ffffff; width: 150px; padding: 10px; color: black">Hex: #ffffff</div>
+<div style="background-color:#328af2; width: 150px; padding: 10px; color: white">Hex: #328af2</div>
+<div style="background-color:#e2e8f0; width: 150px; padding: 10px; color: black">Hex: #e2e8f0</div>
+<div style="background-color:#e6e9ec; width: 150px; padding: 10px; color: black">Hex: #e6e9ec</div>
+
+</details>
+
+<details>
+
+<summary>Font-families</summary>
+
+- Roboto
+
+</details>
+
+> ### _Things to Keep in Mind_
+>
+> - All components you implement should go in the `src/components` directory.
